@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham Isai Cruz Ramirez | Artist & Entrepreneur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #020617;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-layer {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-card-hover {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .glow-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 100%);
+            filter: blur(80px);
+            z-index: -1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-fade {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s ease-out;
+        }
+
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .img-glass {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="text-slate-200 overflow-x-hidden selection:bg-blue-500/30">
+
+    <!-- Layered Background Orbs -->
+    <div class="glow-blob top-[-10%] left-[-10%] animate-pulse"></div>
+    <div class="glow-blob top-[40%] right-[-10%] delay-1000"></div>
+    <div class="glow-blob bottom-[-5%] left-[20%] opacity-50"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-layer border-t-0 border-x-0">
+        <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
+            <span class="text-2xl font-bold tracking-tighter text-white">AICR</span>
+            <div class="hidden md:flex space-x-10 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
+                <a href="#story" class="hover:text-blue-400 transition-all">The Story</a>
+                <a href="#work" class="hover:text-blue-400 transition-all">Portfolio</a>
+                <a href="#stage" class="hover:text-blue-400 transition-all">Stage</a>
+                <a href="#contact" class="hover:text-blue-400 transition-all">Connect</a>
+            </div>
+            <button onclick="downloadPDF()" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl text-xs font-black transition-all shadow-lg shadow-blue-500/20 flex items-center gap-2">
+                <i class="fas fa-file-pdf"></i> PROFILE PDF
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20">
+        <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center z-10">
+            <div class="space-y-8 text-center md:text-left">
+                <div class="inline-block px-4 py-1.5 glass-layer rounded-full text-[10px] font-black tracking-[0.4em] text-blue-400 uppercase">
+                    San Antonio • San Francisco
+                </div>
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold text-white tracking-tight leading-[0.85]">
+                    Abraham Isai <br>
+                    <span class="gradient-text italic font-serif">Cruz Ramirez</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-lg">
+                    Artist, Entrepreneur, and Founder. Bridging the gap between <span class="text-white font-medium">classical mastery</span> and <span class="text-white font-medium">sustainable innovation</span>.
+                </p>
+                <div class="pt-6 flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#work" class="px-8 py-4 bg-white text-slate-950 rounded-xl font-bold hover:bg-slate-200 transition-all">Explore Work</a>
+                    <a href="#stage" class="px-8 py-4 glass-layer text-white rounded-xl font-bold hover:bg-white/10 transition-all">Gallery</a>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-blue-500/20 blur-3xl opacity-30 group-hover:opacity-50 transition-all"></div>
+                <!-- Main Headshot Placeholder -->
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Abraham Isai Cruz Ramirez" 
+                     class="relative w-full aspect-[4/5] object-cover rounded-[2.5rem] img-glass transform transition-all duration-700 group-hover:scale-[1.02]">
+                <div class="absolute bottom-8 left-8 right-8 glass-layer p-6 rounded-2xl border-white/20">
+                    <p class="text-xs font-black tracking-widest text-blue-400 uppercase mb-1">Current State</p>
+                    <p class="text-white font-medium italic">"Practicing patience through tremendous growth."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Layered Story Section -->
+    <section id="story" class="py-32 px-6 relative bg-slate-950/40">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 section-fade">
+                <div class="relative rounded-[2rem] overflow-hidden group">
+                    <!-- Performance Placeholder -->
+                    <img src="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Performance" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                </div>
+            </div>
+            <div class="lg:col-span-7 space-y-8 section-fade">
+                <h2 class="text-5xl font-bold text-white leading-tight">Beyond The <span class="italic text-blue-400">Stage</span></h2>
+                <div class="space-y-6 text-slate-400 leading-relaxed text-lg font-light">
+                    <p>
+                        From a 15-year-old choir elective student at <span class="text-white">Thomas Edison High School</span> to a professional Operatic debut at the <span class="text-white">Long Center</span>, my path has been anything but linear. 
+                    </p>
+                    <p>
+                        My journey from San Francisco to San Antonio taught me that resources aren't just given—they are built. That belief drove me to earn a full scholarship at Westminster Choir College and subsequently found ventures that empower my community.
+                    </p>
+                    <div class="glass-layer p-8 rounded-3xl border-l-4 border-l-blue-500">
+                        <p class="text-white italic text-xl">"Instruction is information; understanding is power. I build for understanding."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventures Grid -->
+    <section id="work" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-24 space-y-6">
+            <h2 class="text-5xl md:text-6xl font-bold text-white">Portfolio of Impact</h2>
+            <p class="text-slate-400 max-w-xl mx-auto text-lg">Four pillars of innovation and artistry.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-10">
+            <!-- Energy -->
+            <div class="glass-layer p-10 rounded-[2.5rem] glass-card-hover group flex flex-col justify-between min-h-[400px]">
+                <div>
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-8 border border-blue-500/30">
+                        <i class="fas fa-bolt text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">Alamo Energy Solutions</h3>
+                    <p class="text-slate-400 leading-relaxed">Scaling smart battery storage solutions for San Antonio homes. Focusing on financial accessibility to lower utility burdens for families.</p>
+                </div>
+                <div class="mt-10 pt-6 border-t border-white/5 flex justify-between items-center">
+                    <span class="text-[10px] font-black tracking-widest text-blue-400 uppercase">Founder & Director</span>
+                    <span class="text-xs text-slate-500 italic">Est. 2026</span>
+                </div>
+            </div>
+
+            <!-- Studio -->
+            <div class="glass-layer p-10 rounded-[2.5rem] glass-card-hover group flex flex-col justify-between min-h-[400px] relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1520529688566-38d580879109?q=80&w=1000&auto=format&fit=crop" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-20 transition-opacity">
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-8 border border-emerald-500/30">
+                        <i class="fas fa-piano text-emerald-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">Cruz Music Studio</h3>
+                    <p class="text-slate-400 leading-relaxed">Vocal and piano mentorship for 35+ active students. We don't just teach notes; we teach the structure of music and self-expression.</p>
+                </div>
+                <div class="relative z-10 mt-10 pt-6 border-t border-white/5 flex justify-between items-center">
+                    <span class="text-[10px] font-black tracking-widest text-emerald-400 uppercase">Lead Instructor</span>
+                    <span class="text-xs text-slate-500 italic">20+ Clients</span>
+                </div>
+            </div>
+
+            <!-- Nonprofit -->
+            <div class="glass-layer p-10 rounded-[2.5rem] glass-card-hover group flex flex-col justify-between min-h-[400px]">
+                <div>
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-8 border border-purple-500/30">
+                        <i class="fas fa-heart text-purple-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">Music for All Hearts</h3>
+                    <p class="text-slate-400 leading-relaxed">Honoring my brother Seth's fight against lymphoma. We bring instruments and training to kids in hospitals and low-income neighborhoods.</p>
+                </div>
+                <div class="mt-10 pt-6 border-t border-white/5 flex justify-between items-center">
+                    <span class="text-[10px] font-black tracking-widest text-purple-400 uppercase">Nonprofit Founder</span>
+                    <span class="text-xs text-slate-500 italic">Philanthropic</span>
+                </div>
+            </div>
+
+            <!-- Opera -->
+            <div class="glass-layer p-10 rounded-[2.5rem] glass-card-hover group flex flex-col justify-between min-h-[400px] relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1514525253361-bee8d4c96931?q=80&w=1000&auto=format&fit=crop" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-10 group-hover:opacity-20 transition-opacity">
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center mb-8 border border-orange-500/30">
+                        <i class="fas fa-microphone-alt text-orange-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">Professional Opera</h3>
+                    <p class="text-slate-400 leading-relaxed">Collaborating with Austin Opera and Opera San Antonio. Passionate about music education and professional stagecraft.</p>
+                </div>
+                <div class="relative z-10 mt-10 pt-6 border-t border-white/5 flex justify-between items-center">
+                    <span class="text-[10px] font-black tracking-widest text-orange-400 uppercase">Teaching Artist</span>
+                    <span class="text-xs text-slate-500 italic">Long Center Debut</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Gallery "The Stage" -->
+    <section id="stage" class="py-32 px-6 bg-slate-900/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 section-fade">
+                <div class="space-y-4">
+                    <h2 class="text-5xl font-bold text-white">The Stage</h2>
+                    <p class="text-slate-400">Captured moments from a career in motion.</p>
+                </div>
+                <div class="h-px flex-1 bg-white/10 mx-10 hidden md:block"></div>
+                <p class="text-[10px] font-black tracking-widest text-slate-500 uppercase">Visual Documentation</p>
+            </div>
+
+            <!-- Gallery Placeholders -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="col-span-2 row-span-2 glass-layer rounded-3xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1000&auto=format&fit=crop" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="glass-layer rounded-2xl overflow-hidden group aspect-square">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1000&auto=format&fit=crop" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="glass-layer rounded-2xl overflow-hidden group aspect-square">
+                    <img src="https://images.unsplash.com/photo-1459749411177-042180ce6742?q=80&w=1000&auto=format&fit=crop" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="col-span-2 glass-layer rounded-3xl overflow-hidden group aspect-video">
+                    <img src="https://images.unsplash.com/photo-1514525253361-bee8d4c96931?q=80&w=1000&auto=format&fit=crop" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect -->
+    <section id="contact" class="py-32 px-6 text-center">
+        <div class="max-w-3xl mx-auto space-y-16">
+            <div class="space-y-6">
+                <h2 class="text-6xl font-bold text-white tracking-tighter">Let's <span class="gradient-text italic">Connect</span></h2>
+                <p class="text-xl text-slate-400 font-light max-w-lg mx-auto leading-relaxed">
+                    Open for high-level collaborations, donor inquiries for "Music for All Hearts," or private studio inquiries.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <a href="mailto:a.cruzhramirez@domain.com" class="glass-layer p-8 rounded-3xl hover:bg-white/10 transition-all group flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <i class="fas fa-envelope text-blue-400 text-xl"></i>
+                        <span class="text-white font-medium">Send an Email</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-slate-600 group-hover:text-white transition-all"></i>
+                </a>
+                <div class="glass-layer p-8 rounded-3xl flex items-center gap-4">
+                    <i class="fas fa-map-marker-alt text-blue-400 text-xl"></i>
+                    <span class="text-white font-medium">San Antonio, TX</span>
+                </div>
+            </div>
+
+            <div class="pt-20 opacity-40 hover:opacity-100 transition-opacity duration-700">
+                <p class="text-[10px] font-black tracking-[0.5em] text-slate-500 uppercase mb-8">Institutional Recognition</p>
+                <div class="flex flex-wrap justify-center gap-12 font-bold tracking-tighter text-xl text-white">
+                    <span>AUSTIN OPERA</span>
+                    <span>TMEA</span>
+                    <span>OPERA SA</span>
+                    <span>WCC</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-slate-600">
+        <p class="text-[10px] font-black tracking-[0.4em] uppercase">
+            &copy; 2026 ABRAHAM ISAI CRUZ RAMIREZ. BUILT WITH INTENTION.
+        </p>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-fade').forEach(el => observer.observe(el));
+
+        function downloadPDF() {
+            const msg = document.createElement('div');
+            msg.className = "fixed top-24 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-2xl border border-white/20 text-white px-8 py-5 rounded-3xl shadow-2xl z-[100] transition-all duration-500 transform scale-100 ring-1 ring-blue-500/50";
+            msg.innerHTML = `
+                <div class="flex items-center gap-5">
+                    <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-file-pdf text-blue-400"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">Professional Document Generated</p>
+                        <p class="text-xs text-slate-400">Review the 'Abraham Cruz Ramirez Profile' file to download the PDF version.</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(msg);
+            setTimeout(() => {
+                msg.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => msg.remove(), 500);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
